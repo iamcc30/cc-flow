@@ -23,6 +23,7 @@ For work in scope above, follow `.ai/conventions.md` as the source of truth.
 Choose effort by risk, not file count: Light needs no task directory; ordinary features use one compact task.md; complex, cross-repository or high-risk work uses Full. Separate plan/test/result/review files and stage prompts apply only to Full. Do not initialize the overlay merely for a small change.
 
 - Keep changes within the task scope.
+- Preserve existing UI in every mode. Change its presentation or interaction only within the user's explicit authorization. Ask before extending the affected UI scope and continue independent in-scope work. Review the actual diff for unintended UI changes, including effects from shared code. Follow the UI rules in `.ai/conventions.md`.
 - Important decisions need concrete evidence and a smallest-change alternative; speculative future needs do not justify complexity. Requirements, plans and test evidence each have one source; reference instead of copying. Read only the active task and relevant project context, not all historical tasks.
 - When `.ai/workspace.yaml` applies, coordinate through its parent task but keep implementation evidence in the owning repository.
 - For non-simple tasks, create or complete the task plan before editing code.
