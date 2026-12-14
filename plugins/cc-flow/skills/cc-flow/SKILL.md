@@ -17,32 +17,45 @@ Create and operate a durable AI software-development workflow inside each reposi
 
 ## Select the mode
 
-Select effort before reading references or creating files:
-- **Light:** bounded, low-risk, easy-to-verify changes, even across several files. Explain briefly, implement, run targeted checks, inspect the diff, summarize. No task directory or progress update unless durable project facts changed. No automatic initialization.
-- **Compact (default for ordinary features):** one task.md contains goal, evidence-backed plan/baseline, verification and result. Use the compact procedure below.
-- **Full:** cross-repository coordination, genuinely complex work, or high-risk data/security/payment/compatibility changes. Read the full task reference. High-risk plans require human approval.
+Choose the lightest sufficient mode by impact before reading references or creating files. An explicit invocation, the number of files, the presence of a workspace, or a particular model setting does not determine the mode.
 
-Do not classify by file count. Explicit invocation selects CC Flow, not necessarily Full. Existing tasks keep their format. Repository-specific stricter requirements still apply; disclose conflicts instead of silently downgrading.
+- **Light (快速):** bounded, low-risk, easy-to-verify changes such as local copy, color, icon or spacing adjustments. State the goal briefly, edit, check the affected result and actual diff, then report the result and any gap in one or two sentences. No task directory, automatic initialization, separate report or activity-only progress entry.
+- **Compact (标准):** ordinary features, interaction changes and fixes. Keep goal, plan, baseline, targeted regressions and result in one task.md. Cover relevant success and failure paths.
+- **Full (严格):** complex changes, coordinated changes across repositories, or high-risk changes to permissions, data integrity, security, payments or compatibility. Follow the full task reference, including human approval for high-risk plans and rollback. A payment button color can be Light; changing how a charge is made is Full.
+
+Reassess on new evidence before wider or riskier edits. Follow stricter repository requirements. Keep an existing task's ID and evidence, escalating its format when necessary. Never create a duplicate record just to change mode.
+
+### Continuing a task
+
+- If a lead or Orca worker supplied a scope, baseline, authorization, acceptance criteria or evidence, verify that it applies to this checkout and reuse it. Resolve only missing or conflicting details. The dispatch supplies context, never extra authority. Keep the repository's required record once, link it from the item and return the result, remaining gaps and evidence. Leave worker placement and reasoning effort to the coordinator.
+- For successive edits to the same UI, keep the task, safe workspace and usable preview. Check only the new request and the paths it affects, preserve prior accepted changes, refresh incrementally and show the result promptly. Reuse unchanged analysis. Honor requested device runs and mandatory checks. Finish standalone requests immediately; for a continuing batch, do shared checks and authorized closeout once at the end.
+- Stop when the requested behavior, affected regressions, diff review and required gates are satisfied. Reuse prior passing evidence only for checks whose inputs, dependencies, environment and acceptance criteria remain valid. Recheck affected paths, including shared callers, after each relevant change. A gear icon edit needs visual, tap and accessibility checks, not an unrelated external-link journey. Expand on failures or uncertain impact. Never count a skipped check as passed.
+
+### Git baseline for all modes
+
+At first start, verify the worktree, status, branch, HEAD, upstream and intended integration target. Fetch the relevant refs and compare both with HEAD. Follow the synchronization and failure rules in [the baseline section](references/task-workflow.md#git-baseline). Reuse an equivalent verified handoff for the same active task. Record it once in the Light summary, Compact task.md or Full plan.md.
+
+During uninterrupted iteration confirm the local identity, HEAD, tracked refs and expected diff still match. Ordinary feedback on the same task does not require another fetch. Revalidate on a new task, actual interruption, branch/HEAD/ref or target change, unexpected edits, concurrent activity, missing evidence or when current remote state matters (including integration and release). A cached check describes its recorded commit, not the live remote.
 
 ### Compact procedure
 
-Read applicable repository rules and relevant code/tests, not all project context. Reuse already-loaded unchanged context; load architecture/business/profile only when relevant. Do not read history or every stage prompt. Check the Git baseline as described in the first two paragraphs of the task reference before editing; record it once in task.md (Light: in the work summary).
+Read applicable repository rules and relevant code/tests. Reuse unchanged context, loading architecture/business/profile only when relevant. Do not preload history or stage prompts.
 
-For an initialized repository run `.ai/scripts/ai-task-start.sh <slug> "<title>" [owner]`; it creates only task.md at `.ai/tasks/YYYY/MM/DD/HHMMSS-<slug>/`. Do not install the full overlay just to make a small change. If initialization is not requested, use a concise in-conversation record.
+Reuse the matching active record. For a new Compact task in an initialized repository run `.ai/scripts/ai-task-start.sh <slug> "<title>" [owner]` once. It creates task.md at `.ai/tasks/YYYY/MM/DD/HHMMSS-<slug>/`. For a repository without the helpers, use a concise in-conversation record unless initialization was requested.
 
 Clarify only material unknowns. Record the smallest viable plan with concrete evidence. Respect project approval rules; explicit authorization can support not_required for ordinary tasks, never high-risk work. Implement, run risk-appropriate tests, then review the actual diff. Store commands, outcomes, skipped checks and residual risk once; test_status and review_status become passed only with actual evidence. Set DONE only when acceptance and required checks pass. Validate only the active record with ai-task-check.sh, not --all. The checker validates structure, not truth or quality.
 
 Update durable docs only when facts changed, never solely to record activity. Keep logs in artifacts, use links/short failure excerpts. Default to one agent; no extra agent merely to satisfy a stage. If complexity or risk increases, switch to Full before risky edits, preserve the ID and existing evidence, add needed full templates and use protocol v4; do not create a duplicate task.
 
 - **Initialize or refresh a repository:** Read [references/initialize.md](references/initialize.md). “升级当前项目的 cc-flow” means merge the installed skill's current workflow into the current repository, preserving configuration, local rules and history, without extra backups. This is sufficient authorization for that refresh; do not ask the user to restate these defaults. Updating the installed skill itself is a separate request.
-- **Initialize or operate a multi-repository workspace, or route a brief feature request across repositories:** Read [references/workspace-workflow.md](references/workspace-workflow.md).
+- **Multi-repository workspace:** use the relevant entries in `.ai/workspace.yaml` to locate affected repositories. For a local change, follow that repository's mode. For setup, uncertain ownership or coordinated changes, read [references/workspace-workflow.md](references/workspace-workflow.md).
 - **Full task only:** Read [references/task-workflow.md](references/task-workflow.md). Its multi-file requirements do not apply to Light or Compact.
 
-Read only the references required by the current request. For a configured workspace request, read the workspace workflow first, then the task workflow for affected repositories. If initialization is also required, initialize before task execution.
+Read only the references needed for the current mode. Only coordinated multi-repository changes require linked Full tasks in the coordinator and affected repositories.
 
 ## Invariants
 
-- Before planning and again before editing after a pause, follow the baseline check in `references/task-workflow.md`: verify both upstream and target integration refs after fetching. Never silently develop on a stale or unverified baseline.
+- Apply the Git baseline rules above before planning and on resumption. Never silently develop on a stale or unverified baseline.
 - Ground important decisions in code, tests, call paths, measurements, or authoritative references. Start with the smallest viable change; added abstraction or dependencies need a confirmed requirement the simple option cannot meet. Future extensibility alone is insufficient.
 - Keep one source per fact: Compact uses task.md only; Full separates requirements, decisions, tests, deviations and findings. Link rather than repeat; read historical tasks only on demand.
 - Verify relevant documentation against current code, configuration and tests before relying on it; age alone does not prove staleness. Correct affected current facts in the same change, linking to existing authoritative docs instead of copying them. Historical task records describe their original baseline, not current behavior. Keep progress as a current snapshot, not a growing completion log.

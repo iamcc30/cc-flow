@@ -1,6 +1,6 @@
 # Multi-Repository Workspace Workflow
 
-Use this procedure when one product spans multiple repositories, when `.ai/workspace.yaml` exists, or when a brief request may require coordinated changes across repositories.
+For an existing workspace, read only enough of its map and relevant contracts to establish scope. If one repository owns the change, use its local mode and stop here. Reading a second repository to verify an unchanged interface does not by itself require linked tasks. Use the remaining procedure for setup or coordinated changes.
 
 ## 1. Resolve the workspace
 
@@ -14,7 +14,7 @@ Create a draft with:
 
 Replace every placeholder in `.ai/workspace.yaml`. Keep the configuration small: workspace name, coordinator key, and repository key/path/role entries. Paths are resolved relative to the coordinator repository. Do not add credentials, remote URLs with embedded tokens, branch names, or temporary worktree paths.
 
-Validate that every configured path exists, is the intended repository root, and has no conflicting CC Flow instructions. Initialize missing repository-local CC Flow files only when the user requested workspace setup or the repository is clearly in scope; preserve existing files and local customizations.
+During setup validate all configured roots and instructions. For an existing workspace validate the affected repositories only. Preserve local customizations and initialize missing files only within the authorized setup scope.
 
 ## 2. Interpret a brief request
 
@@ -32,15 +32,15 @@ Ask only a consolidated set of unresolved questions that materially change scope
 
 ## 3. Create linked tasks
 
-Only enter this multi-repository Full procedure when several repositories actually need coordinated changes. A local change in a configured workspace still uses Light or Compact. Set CC_FLOW_TASK_MODE=full for the commands below.
+Only enter this multi-repository Full procedure when several repositories actually need coordinated changes. Reuse matching active parent and child records, creating only missing ones. Run each command in the appropriate repository.
 
 Create one parent task in the coordinator repository and one child task in each affected code repository. Use the same concise slug stem and title vocabulary. Create tasks with repository-local scripts; set linkage metadata through environment variables:
 
 ```bash
-CC_FLOW_REPOSITORY_ROLE=coordinator \
+CC_FLOW_TASK_MODE=full CC_FLOW_REPOSITORY_ROLE=coordinator \
   ./.ai/scripts/ai-task-start.sh <slug> "<product task title>" [owner]
 
-CC_FLOW_PARENT_TASK=<parent-task-id> \
+CC_FLOW_TASK_MODE=full CC_FLOW_PARENT_TASK=<parent-task-id> \
 CC_FLOW_REPOSITORY_ROLE=<workspace-repository-key> \
   ./.ai/scripts/ai-task-start.sh <slug> "<repository task title>" [owner]
 ```

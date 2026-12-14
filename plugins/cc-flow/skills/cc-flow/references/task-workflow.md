@@ -1,14 +1,16 @@
 # Structured Task Workflow
 
-Use this multi-file procedure only for Full tasks. Light and Compact use SKILL.md; do not load these stage prompts for them.
+Only the Git baseline section applies to all modes. The multi-file procedure and stage prompts below it are for Full tasks.
 
 If `.ai/workspace.yaml` applies, use [workspace-workflow.md](workspace-workflow.md) to resolve affected repositories and linked parent/child tasks before following this repository-local procedure.
 
+## Git baseline
+
+When a fresh check is required by SKILL.md, check `git status --short`, current branch, HEAD, upstream, and the intended integration branch from project rules or the PR target. Fetch the relevant remote refs, then compare HEAD with both upstream and the integration target using `git rev-list --left-right --count HEAD...<ref>` and `git merge-base --is-ancestor <ref> HEAD`. Do not assume a feature branch is current merely because it matches its upstream. Resolve an unknown integration target before synchronization; do not guess main or master.
+
+On a clean branch that is strictly behind its upstream, use `git merge --ff-only <upstream>` within the agreed workflow. If the target is ahead, or the tree is dirty or diverged, preserve user changes and choose an in-scope merge/rebase or a fresh workspace from the target. Do not reset, force-push, or automatically stash changes. If safe synchronization needs a missing user choice, explain it before editing. Failed fetch means unverified, not up to date. Disclose it and obtain agreement before developing on that baseline. Local-only repositories record N/A. Record branch, HEAD, target ref/SHA, fetch outcome and synchronization decision once in the current mode's record. Git operations themselves do not create separate CC Flow tasks.
+
 ## Create a task
-
-Before planning, check `git status --short`, current branch, HEAD, upstream, and the intended integration branch from project rules or the PR target. Fetch the relevant remote refs, then compare HEAD with both upstream and the integration target using `git rev-list --left-right --count HEAD...<ref>` and `git merge-base --is-ancestor <ref> HEAD`. Do not assume a feature branch is current merely because it matches its upstream. Resolve an unknown integration target before synchronization; do not guess main or master.
-
-On a clean branch that is strictly behind its upstream, use `git merge --ff-only <upstream>` within the agreed workflow. If the target is ahead, or the tree is dirty or diverged, preserve user changes and choose an in-scope merge/rebase or a fresh workspace from the target. Do not reset, force-push, or automatically stash changes. If safe synchronization needs a missing user choice, explain it before editing. Failed fetch means unverified, not up to date; disclose it and obtain agreement before developing on that baseline. Local-only repositories record N/A. Record branch, HEAD, target ref/SHA, fetch outcome, and synchronization decision once in plan.md. Recheck on resumption or when the target changes. Git operations themselves do not create separate CC Flow tasks.
 
 Use `.ai/prompts/understand.md` as stage guidance. Read the user's original request, required project context, and relevant repository evidence before defining scope.
 

@@ -46,6 +46,8 @@ On refresh, merge the baseline, evidence, concise-document and reuse/default-ent
 
 Merge the existing UI authorization boundary into `AGENTS.md` and `.ai/conventions.md`, and carry its plan and review cues into the Compact template and Full prompts the project uses. Preserve stricter project UI rules.
 
+Carry the continuous-iteration rules into the local conventions and reconcile conflicting entry points. Check baseline reuse and invalidation, evidence reuse across handoffs, scoped verification and its stop conditions. Keep local changes in their own repository even when a workspace map exists. Verify both linked task commands explicitly select Full. Retain any stricter project checks.
+
 Also merge documentation freshness and `.ai/` storage boundaries: product tests and generated artifacts belong outside `.ai/`; current facts must be checked against code rather than copied from historical tasks. Update the Full result template and document-sync helper together to use a concise change summary, and ensure CI invokes `.ai/scripts/`. Report misplaced historical files without automatically moving or deleting them; a targeted task check must not scan unrelated history. An explicit `--all` check (including the bundled CI) also rejects non-Markdown files in historical tasks; disclose these before enabling it in an existing project.
 
 Read the installed `AGENTS.md` and `.ai/conventions.md`. Fill project files from observable evidence:

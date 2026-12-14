@@ -12,7 +12,7 @@ Routine merge/rebase/cherry-pick operations, tagging or release execution, and r
 
 ## Required context
 
-Before development, fetch relevant remote refs and check both upstream and the intended integration branch. Safely synchronize a clean behind branch; preserve dirty/diverged work. Record the baseline in the plan and disclose failed fetches or stale targets before editing.
+At task start, fetch relevant refs and check both upstream and the intended integration branch. Preserve dirty or diverged work and disclose failed fetches or stale targets. Follow `.ai/conventions.md` for synchronization, baseline reuse during continuous edits, and revalidation on changes or resumption.
 
 Read applicable rules and relevant code/tests. Load project context only when needed, reuse unchanged context already loaded, and do not preload every file, stage prompt or historical task.
 
@@ -20,12 +20,12 @@ Read applicable rules and relevant code/tests. Load project context only when ne
 
 For work in scope above, follow `.ai/conventions.md` as the source of truth.
 
-Choose effort by risk, not file count: Light needs no task directory; ordinary features use one compact task.md; complex, cross-repository or high-risk work uses Full. Separate plan/test/result/review files and stage prompts apply only to Full. Do not initialize the overlay merely for a small change.
+Choose by impact. Light needs no task directory. Ordinary features use Compact with one task.md. Use Full for complex, coordinated multi-repository or high-risk work. Separate plan/test/result/review files and stage prompts apply only to Full. Do not initialize the overlay merely for a small change.
 
 - Keep changes within the task scope.
 - Preserve existing UI in every mode. Change its presentation or interaction only within the user's explicit authorization. Ask before extending the affected UI scope and continue independent in-scope work. Review the actual diff for unintended UI changes, including effects from shared code. Follow the UI rules in `.ai/conventions.md`.
 - Important decisions need concrete evidence and a smallest-change alternative; speculative future needs do not justify complexity. Requirements, plans and test evidence each have one source; reference instead of copying. Read only the active task and relevant project context, not all historical tasks.
-- When `.ai/workspace.yaml` applies, coordinate through its parent task but keep implementation evidence in the owning repository.
+- Reuse the active task, verified handoff and unaffected checks. Verify the current diff and affected behavior, then stop once acceptance and required checks pass. Use linked Full tasks only for coordinated multi-repository changes.
 - For non-simple tasks, create or complete the task plan before editing code.
 - Before adding code or dependencies, prefer suitable project implementations, platform/framework capabilities, existing dependencies, and mature third-party libraries in that order; do not force reuse when semantics or boundaries differ.
 - When adding or replacing an implementation in any mode, identify the existing entry point, reference implementation and affected callers; justify any new approach and close out replaced paths under `.ai/conventions.md`. Keep the evidence in the existing plan or Light summary, without extra documents or approval stages.
