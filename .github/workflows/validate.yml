@@ -12,7 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Verify CC Flow
         run: |
           chmod +x scripts/*.sh assets/repository-template/.ai/scripts/*.sh
           ./scripts/verify.sh
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Test maintainability metrics and Git comparisons
+        run: uv run --no-project --script scripts/test-maintainability.py
+      - name: Review CC Flow source changes
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: sh assets/repository-template/.ai/scripts/ci-maintainability.sh

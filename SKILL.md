@@ -31,6 +31,10 @@ Reassess on new evidence before wider or riskier edits. Follow stricter reposito
 - For successive edits to the same UI, keep the task, safe workspace and usable preview. Check only the new request and the paths it affects, preserve prior accepted changes, refresh incrementally and show the result promptly. Reuse unchanged analysis. Honor requested device runs and mandatory checks. Finish standalone requests immediately; for a continuing batch, do shared checks and authorized closeout once at the end.
 - Stop when the requested behavior, affected regressions, diff review and required gates are satisfied. Reuse prior passing evidence only for checks whose inputs, dependencies, environment and acceptance criteria remain valid. Recheck affected paths, including shared callers, after each relevant change. A gear icon edit needs visual, tap and accessibility checks, not an unrelated external-link journey. Expand on failures or uncertain impact. Never count a skipped check as passed.
 
+### Incremental maintainability review
+
+For source changes, run [the delta check](references/maintainability.md) once on the final diff of the task or continuous batch. Reuse an existing CI or review result for the same inputs. Inspect only new or worsening file size, function length, control nesting, parameter count and cyclomatic complexity. Keep unrelated historical debt for a separate inventory. Thresholds trigger review, never a mechanical split or an automatic rejection. Assess responsibility, coupling and actual regression risk. Respect stronger project gates.
+
 ### Git baseline for all modes
 
 At first start, verify the worktree, status, branch, HEAD, upstream and intended integration target. Fetch the relevant refs and compare both with HEAD. Follow the synchronization and failure rules in [the baseline section](references/task-workflow.md#git-baseline). Reuse an equivalent verified handoff for the same active task. Record it once in the Light summary, Compact task.md or Full plan.md.

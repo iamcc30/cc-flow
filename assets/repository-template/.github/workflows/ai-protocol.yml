@@ -9,6 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  maintainability:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Review new or increased maintainability signals
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: sh .ai/scripts/ci-maintainability.sh
+
   protocol:
     runs-on: ubuntu-latest
     steps:

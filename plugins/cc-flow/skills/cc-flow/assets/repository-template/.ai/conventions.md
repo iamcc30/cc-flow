@@ -69,6 +69,12 @@ Compact 的 status 使用 DRAFT/PLANNED/IMPLEMENTING/TESTING/VERIFIED/DONE；tes
 
 只校验当前任务：ai-task-check.sh <任务目录>；--all 仅用于显式全量审计，不在每次开发运行。脚本只检查记录结构，不证明测试质量或审批真实性。
 
+### 增量可维护性检查
+
+对本次源码差异运行一次 `uv run --no-project --script .ai/scripts/ai-maintainability.py --base HEAD`。连续微调在本批收尾时检查，已覆盖同一版本的 CI 或审查结果可直接复用。暂存区用 `--staged`，分支评审用 `--base <共同祖先> --target <目标提交>`。未安装脚本时用 CC Flow 技能目录下的 `assets/repository-template/.ai/scripts/ai-maintainability.py`。缺少依赖或解析不完整时说明范围并人工复核。
+
+文件行数、函数行数、控制流嵌套、参数数和圈复杂度超过 300、50、3、5、10 时提示关注，超过 500、80、4、7、15 时优先评审。只提示新增或变差的超限项。检查是否混合职责、重复实现或掩盖异常，结合调用方和测试判断影响。仅有行数或分数不足以否决合入。确需拆分时按职责和变化原因划分，验证原入口和行为。存量盘点单独用 `--inventory --days 90`。
+
 ## 6. 文档维护
 
 普通任务所有证据只放 task.md；Full 按职责分文件，引用而不复述。仅当持久事实变化时更新项目文档：目标→project、边界→architecture、业务→business、长期决策→decisions、阶段/风险→progress、使用方式→README/API/运行手册。

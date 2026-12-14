@@ -60,6 +60,8 @@ Record exact commands, environment, outcomes, skipped checks, alternative eviden
 
 ## Review
 
+Use the [incremental maintainability check](maintainability.md) against the reviewed baseline and target. Reuse the same run for the review report. Review new or increased signals in their callers' context. Cite the location, measured change, consequence and smallest justified action. Keep uncovered scope visible.
+
 Use `.ai/prompts/review.md`. Review the actual diff and `test.md` against the task, plan, delivery level, and architecture style. For a complex task, use independent review subagents when available and beneficial, then verify and deduplicate their findings in the main agent. Prioritize correctness, boundary cases, error recovery, concurrency and idempotency, security, compatibility, data changes, performance, observability, test sufficiency, documentation consistency, unnecessary duplication, unjustified custom implementations, and disproportionate dependencies. Do not approve when `test_status` is not `passed`.
 
 Record actionable findings in `review.md`. `BLOCKER` and `HIGH` findings must be resolved and rechecked before `review_status: passed`. Mark the task `DONE` only when the repository's definition of done is satisfied.

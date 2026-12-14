@@ -61,6 +61,8 @@ Read the installed `AGENTS.md` and `.ai/conventions.md`. Fill project files from
 
 Keep a short evidence trail in the work summary. Do not edit product code during initialization.
 
+Refresh both maintainability scripts together with the review instructions. For projects using the bundled GitHub workflow, merge its advisory delta check into existing CI, preserving local jobs. Otherwise use the [standalone scanner](maintainability.md). Test the command against a disposable Git checkout. Preserve stricter project checks.
+
 ## 4. Resolve unknowns
 
 Search remaining placeholders. Separate them into:
